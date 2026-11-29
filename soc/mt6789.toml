@@ -1,0 +1,51 @@
+# mt6789: what every board with this chip shares, read by tools/boards.py new --dtb from one
+# phone's Android device tree. Check each value; fill in what the end of the file lists.
+name = "mt6789"
+description = "MediaTek ... (MT6789)"
+
+[platform]
+
+[blocks]
+
+# Not found in the tree:
+#   the interrupt controller (a node compatible with arm,gic-v3, two reg entries)
+#   a UART (/serial@...)
+#   the cores (/cpus/cpu@...)
+#   /psci with a method
+#   [blocks] topckgen (a node topckgen@... with 1 reg entries)
+#   [blocks] infracfg_ao (a node infracfg_ao@... with 1 reg entries)
+#   [blocks] gpio (a node gpio@... with 1 reg entries)
+#   [blocks] spm (a node sleep@... with 1 reg entries)
+#   [blocks] toprgu (a node toprgu@... with 1 reg entries)
+#   [blocks] apmixed (a node apmixed@... with 1 reg entries)
+#   [blocks] pwrap (a node pwrap@... with 1 reg entries)
+#   [blocks] keypad (a node kp@... with 1 reg entries)
+#   [blocks] scp_sram (a node scp@... with 1 reg entries)
+#   [blocks] scp_cfg (a node scp@... with 2 reg entries)
+#   [blocks] scp_clkctrl (a node scp@... with 3 reg entries)
+#   [blocks] ap_dma_btif_tx (a node btif@... with 2 reg entries)
+#   [blocks] btif (a node btif@... with 1 reg entries)
+#   [blocks] i2c2 (a node i2c2@... with 1 reg entries)
+#   [blocks] i2c4 (a node i2c4@... with 1 reg entries)
+#   [blocks] spi2 (a node spi2@... with 1 reg entries)
+#   [blocks] msdc0 (a node mmc@... with 1 reg entries)
+#   [blocks] msdc1 (a node msdc@... with 1 reg entries)
+#   [blocks] mipi_rx (a node mipi_rx_ana_csi0a@... with 1 reg entries)
+#   [blocks] mfgcfg (a node mfg_cfg@... with 1 reg entries)
+#   [blocks] mali (a node mali@... with 1 reg entries)
+#   [blocks] mmsys (a node mmsys_config@... with 1 reg entries)
+#   [blocks] disp_mutex0 (a node disp_mutex0@... with 1 reg entries)
+#   [blocks] smi_common (a node smi_common@... with 1 reg entries)
+#   [blocks] disp_ovl0 (a node disp_ovl0@... with 1 reg entries)
+#   [blocks] conn (a node wifi@... with 1 reg entries)
+#   [blocks] conn_mcu (a node consys@... with 1 reg entries)
+#   [blocks] conn_hif_on (a node consys@... with 5 reg entries)
+#   [blocks] conn_top_misc_off (a node consys@... with 6 reg entries)
+#   [blocks] camsys (a node camsys@... with 1 reg entries)
+#   [blocks] smi_larb3 (a node smi_larb3@... with 1 reg entries)
+#   [blocks] seninf (a node seninf1@... with 1 reg entries)
+#   [blocks] camsv0 (a node camsv1@... with 1 reg entries)
+#   [blocks] camsv1 (a node camsv2@... with 1 reg entries)
+#   [blocks] conn_wbg: in no node of the tree; read it from the vendor's driver
+#   [blocks] conn_misc_on: in no node of the tree; read it from the vendor's driver
+# [cpufreq] (the big cluster's PLL) is never in a tree: the vendor's cpufreq table for the chip.
