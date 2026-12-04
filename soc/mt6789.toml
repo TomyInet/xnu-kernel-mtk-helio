@@ -1,51 +1,34 @@
-# mt6789: what every board with this chip shares, read by tools/boards.py new --dtb from one
-# phone's Android device tree. Check each value; fill in what the end of the file lists.
+# MediaTek MT6789 (Helio G99). Values marked "supplied DTB notes" are from the
+# user's verified summary; x6833b-vendor_boot.dtb was not present to parse.
 name = "mt6789"
-description = "MediaTek ... (MT6789)"
+description = "MediaTek Helio G99 (MT6789)"
 
 [platform]
+# TODO: complete peripheral mapping window from the full device tree.
+# io_base =
+# io_size =
+gic_dist = 0x0c000000                 # supplied DTB notes: GICv3 distributor, size 0x40000
+gic_redist = 0x0c040000               # supplied DTB notes: GICv3 redistributors, size 0x200000
+uart0 = 0x11002000                    # supplied DTB notes: UART0
+cores = 8                             # supplied DTB notes: cpu@000 through cpu@700
+core_shift = 8                        # supplied DTB notes: MPIDR reg values 0x000 ... 0x700
+big_cores = [6, 7]                    # supplied DTB notes: Cortex-A76 at reg 0x600 and 0x700
+psci = "smc"                          # supplied DTB notes: PSCI 1.0 via SMC
+# debug_core0 = TODO: no value supplied
 
 [blocks]
+toprgu = 0x10007000                   # supplied DTB notes: watchdog@10007000
+mali = 0x13000000                     # supplied DTB notes: Mali Valhall
 
-# Not found in the tree:
-#   the interrupt controller (a node compatible with arm,gic-v3, two reg entries)
-#   a UART (/serial@...)
-#   the cores (/cpus/cpu@...)
-#   /psci with a method
-#   [blocks] topckgen (a node topckgen@... with 1 reg entries)
-#   [blocks] infracfg_ao (a node infracfg_ao@... with 1 reg entries)
-#   [blocks] gpio (a node gpio@... with 1 reg entries)
-#   [blocks] spm (a node sleep@... with 1 reg entries)
-#   [blocks] toprgu (a node toprgu@... with 1 reg entries)
-#   [blocks] apmixed (a node apmixed@... with 1 reg entries)
-#   [blocks] pwrap (a node pwrap@... with 1 reg entries)
-#   [blocks] keypad (a node kp@... with 1 reg entries)
-#   [blocks] scp_sram (a node scp@... with 1 reg entries)
-#   [blocks] scp_cfg (a node scp@... with 2 reg entries)
-#   [blocks] scp_clkctrl (a node scp@... with 3 reg entries)
-#   [blocks] ap_dma_btif_tx (a node btif@... with 2 reg entries)
-#   [blocks] btif (a node btif@... with 1 reg entries)
-#   [blocks] i2c2 (a node i2c2@... with 1 reg entries)
-#   [blocks] i2c4 (a node i2c4@... with 1 reg entries)
-#   [blocks] spi2 (a node spi2@... with 1 reg entries)
-#   [blocks] msdc0 (a node mmc@... with 1 reg entries)
-#   [blocks] msdc1 (a node msdc@... with 1 reg entries)
-#   [blocks] mipi_rx (a node mipi_rx_ana_csi0a@... with 1 reg entries)
-#   [blocks] mfgcfg (a node mfg_cfg@... with 1 reg entries)
-#   [blocks] mali (a node mali@... with 1 reg entries)
-#   [blocks] mmsys (a node mmsys_config@... with 1 reg entries)
-#   [blocks] disp_mutex0 (a node disp_mutex0@... with 1 reg entries)
-#   [blocks] smi_common (a node smi_common@... with 1 reg entries)
-#   [blocks] disp_ovl0 (a node disp_ovl0@... with 1 reg entries)
-#   [blocks] conn (a node wifi@... with 1 reg entries)
-#   [blocks] conn_mcu (a node consys@... with 1 reg entries)
-#   [blocks] conn_hif_on (a node consys@... with 5 reg entries)
-#   [blocks] conn_top_misc_off (a node consys@... with 6 reg entries)
-#   [blocks] camsys (a node camsys@... with 1 reg entries)
-#   [blocks] smi_larb3 (a node smi_larb3@... with 1 reg entries)
-#   [blocks] seninf (a node seninf1@... with 1 reg entries)
-#   [blocks] camsv0 (a node camsv1@... with 1 reg entries)
-#   [blocks] camsv1 (a node camsv2@... with 1 reg entries)
-#   [blocks] conn_wbg: in no node of the tree; read it from the vendor's driver
-#   [blocks] conn_misc_on: in no node of the tree; read it from the vendor's driver
-# [cpufreq] (the big cluster's PLL) is never in a tree: the vendor's cpufreq table for the chip.
+# DTB facts not modeled by the current SoC schema:
+#   UART1 = 0x11003000
+#   UFS host = 0x11270000; required new storage driver, not implemented
+#   DSI0 = 0x14013000; panel nt36672e, FHD+ 60 Hz
+#   timer = arm,armv8-timer at 13 MHz; PPIs 13, 14, 11 (virtual), 10
+#   watchdog compatible = mt6789-wdt; reboot-mode offset = 0x24
+#   PMIC = MT6366; key/address details unknown
+#
+# Unknown until the full device tree/vendor tables are inspected:
+#   [platform] io_base, io_size, debug_core0
+#   [blocks] all remaining register addresses, including the UFS register map
+#   [cpufreq] the big-cluster PLL register and frequency/voltage table
