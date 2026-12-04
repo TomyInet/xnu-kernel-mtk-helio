@@ -1,0 +1,51 @@
+# Infinix Note 30 4G (X6833B). Unknown phone-specific values stay absent.
+# The DTB named in the task was not present locally; known DTB values below
+# are from the user's supplied summary, not independently parsed here.
+
+name = "x6833b"
+description = "Infinix Note 30 4G (X6833B)"
+soc = "mt6789"
+
+# No driver is verified on this board.
+features = []
+
+[loader]
+kernel_load = 0x40000000              # supplied Stock BoardConfig: 0x3fff8000 + 0x8000
+# TODO: read all remaining addresses from the live memory map before configuring:
+# chain_stub, xnu_base, xnu_size, marker, panic_log, panic_log_size, scratch,
+# test_buffer, core_order, system_partition.
+# Do not enable big_cores_clock until the MT6789 vendor frequency/voltage table is known.
+
+# TODO: live Android tree/log required for all ramoops addresses and sizes.
+# [ramoops]
+# console = unknown
+# console_size = unknown
+# pmsg = unknown
+# pmsg_size = unknown
+
+# TODO: live LK framebuffer address, pitch, and dimensions are unknown.
+# [display]
+# fb_base = unknown
+# fb_size = unknown
+# fb_pitch = unknown
+# width = unknown
+# height = unknown
+
+# TODO: the warm-reset marker, safe DRAM probes, and dump ranges are unknown.
+# [fbdiag]
+# marker = unknown
+# probes = []
+# dump = []
+
+# The kernel/device-tree page size and boot-args format are kernel constants.
+# Stock BoardConfig facts: boot header v4; ramdisk and DTB are in vendor_boot;
+# 4096-byte pages; stock Android cmdline includes bootopt=64S3,32N2,64N2.
+# Bootloader is unlocked; phone is not rooted. A/B slots and boot ROM download
+# mode are unknown. No phone was accessed or modified during this draft.
+
+# TODO: Android product device name and XNU runtime arguments are unknown.
+# [boot]
+# android_device = unknown
+# cpus = unknown
+# seconds = unknown
+# bootargs = []
