@@ -1,34 +1,46 @@
-# MediaTek MT6789 (Helio G99). Values marked "supplied DTB notes" are from the
-# user's verified summary; x6833b-vendor_boot.dtb was not present to parse.
+# MediaTek Helio G99 (MT6789). What every board with this chip shares: where its blocks are.
+# Every address is the first `reg` entry of the named node in x6833b-vendor_boot.dtb (the base tree
+# of the Infinix Note 30 4G, X6833B; LK adds more at boot), unless said otherwise. DRAFT: nothing here
+# has been tested on a phone.
 name = "mt6789"
 description = "MediaTek Helio G99 (MT6789)"
 
 [platform]
-# TODO: complete peripheral mapping window from the full device tree.
-# io_base =
-# io_size =
-gic_dist = 0x0c000000                 # supplied DTB notes: GICv3 distributor, size 0x40000
-gic_redist = 0x0c040000               # supplied DTB notes: GICv3 redistributors, size 0x200000
-uart0 = 0x11002000                    # supplied DTB notes: UART0
-cores = 8                             # supplied DTB notes: cpu@000 through cpu@700
-core_shift = 8                        # supplied DTB notes: MPIDR reg values 0x000 ... 0x700
-big_cores = [6, 7]                    # supplied DTB notes: Cortex-A76 at reg 0x600 and 0x700
-psci = "smc"                          # supplied DTB notes: PSCI 1.0 via SMC
-# debug_core0 = TODO: no value supplied
+io_base = 0x0c000000                # judgment: the same window rule as soc/mt6768.toml (from the interrupt controller ...
+io_size = 0x14000000                # ... to 0x20000000); tools/boards.py new gave 0x0f000000 because it found few blocks
+gic_dist = 0x0c000000               # /interrupt-controller (arm,gic-v3): reg, first entry
+gic_redist = 0x0c040000             # ... second entry
+uart0 = 0x11002000                  # /soc/serial@11002000 (mediatek,mt6577-uart)
+cores = 8                           # /cpus: cpu@000 ... cpu@700
+core_shift = 8                      # their reg is 0x000, 0x100 ...: MPIDR's second affinity field
+big_cores = [6, 7]                  # capacity-dmips-mhz 0x400 (Cortex-A76) against 0x17f (Cortex-A55)
+psci = "smc"                        # /psci: method
+# debug_core0: no cpu_dbgapb node in this base tree; left out until the live tree shows one
 
 [blocks]
-toprgu = 0x10007000                   # supplied DTB notes: watchdog@10007000
-mali = 0x13000000                     # supplied DTB notes: Mali Valhall
+topckgen = 0x10000000               # /soc/topckgen@10000000
+infracfg_ao = 0x10001000            # /soc/infracfg_ao@10001000
+gpio = 0x10005000                   # /soc/gpio@10005000
+spm = 0x10006000                    # /soc/sleep@10006000
+toprgu = 0x10007000                 # /soc/watchdog@10007000 (judgment: the Hot 20's toprgu has the same address)
+apmixed = 0x1000c000                # /soc/apmixed@1000c000
+keypad = 0x10010000                 # /soc/kp@10010000
+pwrap = 0x10026000                  # /soc/pwrap@10026000
+scp_sram = 0x10500000               # /soc/scp@10500000, reg-name scp_sram_base
+scp_cfg = 0x10724000                # ... reg-name scp_cfgreg
+scp_clkctrl = 0x10721000            # ... reg-name scp_clkreg
+ap_dma_btif_tx = 0x10217b00         # /soc/btif@1100c000, reg 1
+btif = 0x1100c000                   # /soc/btif@1100c000, reg 0
+msdc0 = 0x11230000                  # /soc/mmc@11230000 (this phone boots from UFS: not its root storage)
+msdc1 = 0x11240000                  # /soc/mmc@11240000 (judgment)
+mali = 0x13000000                   # /soc/mali@13000000 (Valhall)
+mmsys = 0x14000000                  # /soc/dispsys_config@14000000 (judgment: the Hot 20's mmsys has the same address)
+disp_mutex0 = 0x14001000            # /soc/disp_mutex@14001000 (judgment)
+smi_common = 0x14002000             # /soc/smi_disp_comm@14002000 (compatible mt6789-smi-common)
+disp_ovl0 = 0x14005000              # /soc/disp_ovl0@14005000
 
-# DTB facts not modeled by the current SoC schema:
-#   UART1 = 0x11003000
-#   UFS host = 0x11270000; required new storage driver, not implemented
-#   DSI0 = 0x14013000; panel nt36672e, FHD+ 60 Hz
-#   timer = arm,armv8-timer at 13 MHz; PPIs 13, 14, 11 (virtual), 10
-#   watchdog compatible = mt6789-wdt; reboot-mode offset = 0x24
-#   PMIC = MT6366; key/address details unknown
-#
-# Unknown until the full device tree/vendor tables are inspected:
-#   [platform] io_base, io_size, debug_core0
-#   [blocks] all remaining register addresses, including the UFS register map
-#   [cpufreq] the big-cluster PLL register and frequency/voltage table
+# Not modelled by this schema, recorded from the same tree:
+#   UART1 /soc/serial@11003000; UFS host /soc/ufshci@11270000 (a new storage driver is needed, none written);
+#   DSI0 /soc/dsi@14013000, panel nt36672e; PMIC MT6366 (not MT6358); timer 13 MHz, PPIs 13, 14, 11, 10.
+# Left out on purpose: mfgcfg (three g3d_config nodes at 0x13fbc000/0x13fbd000/0x13fbf000: not told apart),
+#   i2c2/i2c4/spi2 (board wiring), connectivity and camera blocks (later steps), [cpufreq] (the vendor's table).
